@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>J’s Wellness — Resident Wellness Education (Manager Preview)</title>
+<meta name="description" content="A clean, professional one-page preview for apartment managers: education-first resident wellness session + simple date request email." />
+<style>
+:root{
+--bg:#0b0f14;
+--panel:#0f1621;
+--card:#121b29;
+--text:#eaf2ff;
+--muted:#a9bbd6;
+--line:rgba(255,255,255,.10);
+--accent:#4fd1c5;
+--accent2:#7aa7ff;
+--shadow:0 18px 60px rgba(0,0,0,.45);
+--radius:18px;
+--radius2:14px;
+--max:1120px;
+--font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+margin:0;
+font-family:var(--font);
+color:var(--text);
+background:
+radial-gradient(900px 900px at 20% 20%, rgba(79,209,197,.18), transparent 55%),
+radial-gradient(900px 900px at 80% 30%, rgba(122,167,255,.16), transparent 55%),
+radial-gradient(800px 800px at 40% 90%, rgba(79,209,197,.10), transparent 55%),
+var(--bg);
+line-height:1.55;
+}
+
+a{color:inherit}
+.wrap{max-width:var(--max); margin:0 auto; padding:28px 18px 80px}
+.topbar{
+display:flex; gap:12px; align-items:center; justify-content:space-between;
+padding:10px 14px; border:1px solid var(--line); border-radius:999px;
+background:rgba(15,22,33,.65); backdrop-filter: blur(10px);
+}
+.brand{display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.2px}
+.dot{width:10px; height:10px; border-radius:50%; background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.pill{font-size:12px; color:var(--muted); border:1px solid var(--line); padding:6px 10px; border-radius:999px}
+
+header{padding:28px 6px 10px}
+h1{margin:12px 0 10px; font-size: clamp(28px, 3.5vw, 44px); line-height:1.1}
+.sub{
+max-width:760px;
+color:var(--muted);
+font-size: clamp(14px, 1.4vw, 16px);
+margin:0 0 18px;
+}
+
+.heroActions{display:flex; flex-wrap:wrap; gap:10px; margin-top:14px}
+.btn{
+appearance:none; border:1px solid var(--line);
+background:rgba(18,27,41,.85);
+color:var(--text); padding:12px 14px;
+border-radius:999px; font-weight:700;
+cursor:pointer; transition:.15s ease;
+display:inline-flex; gap:10px; align-items:center;
+text-decoration:none;
+}
+.btn:hover{transform:translateY(-1px); border-color:rgba(255,255,255,.18)}
+.btn.primary{background:linear-gradient(90deg, rgba(79,209,197,.95), rgba(122,167,255,.95)); color:#0a0f14; border-color:transparent}
+.btn.ghost{background:transparent}
+.btn .tag{font-size:12px; font-weight:800; padding:3px 8px; border-radius:999px; background:rgba(255,255,255,.16); color:var(--text)}
+.btn.primary .tag{background:rgba(0,0,0,.18); color:#0a0f14}
+
+.grid{
+display:grid;
+grid-template-columns: 1.05fr .95fr;
+gap:16px;
+margin-top:18px;
+}
+@media (max-width: 980px){
+.grid{grid-template-columns:1fr}
+}
+
+.card{
+background:rgba(18,27,41,.78);
+border:1px solid var(--line);
+border-radius:var(--radius);
+box-shadow:var(--shadow);
+overflow:hidden;
+}
+.cardHead{
+padding:16px 16px 10px;
+border-bottom:1px solid var(--line);
+display:flex; align-items:flex-start; justify-content:space-between; gap:10px;
+}
+.cardHead h2{margin:0; font-size:16px; letter-spacing:.2px}
+.cardHead p{margin:6px 0 0; color:var(--muted); font-size:13px}
+.cardBody{padding:16px}
+
+ul{margin:0; padding-left:18px}
+li{margin:10px 0; color:var(--text)}
+li span{color:var(--muted)}
+
+.note{
+margin-top:12px;
+padding:10px 12px;
+border:1px dashed rgba(255,255,255,.18);
+border-radius:var(--radius2);
+color:var(--muted);
+font-size:13px;
+background:rgba(15,22,33,.5);
+}
+
+.form{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+}
+@media (max-width: 680px){
+.form{grid-template-columns:1fr}
+}
+label{display:block; font-size:12px; color:var(--muted); margin:0 0 6px}
+input, textarea{
+width:100%;
+padding:12px 12px;
+border-radius:12px;
+border:1px solid rgba(255,255,255,.14);
+background:rgba(11,15,20,.6);
+color:var(--text);
+outline:none;
+font-size:14px;
+}
+textarea{min-height:100px; resize:vertical}
+input:focus, textarea:focus{border-color:rgba(79,209,197,.6)}
+.full{grid-column:1/-1}
+
+.divider{height:1px; background:var(--line); margin:14px 0}
+.stack{display:flex; flex-wrap:wrap; gap:10px}
+.mini{font-size:12px; color:var(--muted); margin-top:10px}
+
+.previewBox{
+background:rgba(11,15,20,.55);
+border:1px solid rgba(255,255,255,.12);
+border-radius:14px;
+padding:12px;
+white-space:pre-wrap;
+color:rgba(234,242,255,.92);
+font-size:13px;
+}
+
+.toast{
+position:fixed; left:50%; bottom:18px; transform:translateX(-50%);
+background:rgba(15,22,33,.92); border:1px solid rgba(255,255,255,.14);
+padding:10px 12px; border-radius:999px;
+color:var(--text); font-weight:700; font-size:13px;
+box-shadow:var(--shadow); display:none;
+max-width: min(760px, calc(100vw - 24px));
+}
+.toast.show{display:block}
+.kicker{color:var(--muted); font-size:12px; margin-top:6px}
+footer{margin-top:18px; color:var(--muted); font-size:12px; text-align:center}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+<div class="topbar">
+<div class="brand"><span class="dot"></span> J’s Wellness <span class="pill">Manager Preview</span></div>
+<div class="pill">Education-first • Community-safe • Simple scheduling</div>
+</div>
+
+<header>
+<h1>Resident Wellness Education Night<br/>— Simple, Helpful, No Pressure</h1>
+<p class="sub">
+A clean, professional preview you can share with apartment managers. The goal is to offer a
+<b>45–60 minute education-only wellness session</b> that supports residents with practical habits
+(energy, clean home, simple routines) — delivered respectfully and coordinated through the office.
+</p>
+
+<div class="heroActions">
+<a class="btn primary" href="#request">
+Request Dates / Email Jamelle <span class="tag">Fast</span>
+</a>
+<a class="btn" href="#about">
+What the event includes <span class="tag">1 page</span>
+</a>
+<a class="btn ghost" href="#faq">
+FAQs <span class="tag">Managers</span>
+</a>
+</div>
+<div class="kicker">This is meant to be a one-pager demo link you can share.</div>
+</header>
+
+<div class="grid">
+<section id="about" class="card" aria-label="About and event details">
+<div class="cardHead">
+<div>
+<h2>What this resident wellness event is</h2>
+<p>Education-first, community-safe, and coordinated through your office.</p>
+</div>
+<div class="pill">45–60 min</div>
+</div>
+<div class="cardBody">
+<ul>
+<li><b>Manager-coordinated scheduling</b> <span>(the resident events coordinator selects the date/time and location)</span></li>
+<li><b>Education-only format</b> <span>(no medical claims, no pressure, Q&A-friendly)</span></li>
+<li><b>Topics residents actually ask about</b> <span>(energy routines, hydration, clean-home basics)</span></li>
+<li><b>Clean & respectful delivery</b> <span>(start on time, end on time, easy to host)</span></li>
+<li><b>Optional next step</b> <span>(some residents ask for resources afterward — optional)</span></li>
+</ul>
+
+<div class="note">
+<b>Positioning for residents:</b> “Free wellness education night — no sales, just helpful info.”
+</div>
+
+<div class="divider"></div>
+
+<h2 style="margin:0 0 10px; font-size:16px;">Event outline (manager friendly)</h2>
+<ul>
+<li><b>Welcome + expectations</b> <span>(what it is / what it isn’t)</span></li>
+<li><b>Wellness education</b> <span>(simple habits + practical routines)</span></li>
+<li><b>Clean-home awareness</b> <span>(everyday choices, education only)</span></li>
+<li><b>Q&amp;A</b> <span>(short, respectful, no pressure)</span></li>
+<li><b>Optional resources</b> <span>(for residents who ask)</span></li>
+</ul>
+
+<div class="note">
+If you’d like, I can tailor the topic emphasis to your residents:
+seniors / families / fitness-focused / budget savings.
+</div>
+</div>
+</section>
+
+<section id="request" class="card" aria-label="Request dates">
+<div class="cardHead">
+<div>
+<h2>Request dates (creates an email draft)</h2>
+<p>Fill this out and click a button below. It drafts an email to: <b>39healthywealthylifestyles@gmail.com</b></p>
+</div>
+<div class="pill">Simple</div>
+</div>
+
+<div class="cardBody">
+<div class="form">
+<div>
+<label for="community">Community / Property name</label>
+<input id="community" placeholder="(e.g., Palm Coast Apartments)" />
+</div>
+<div>
+<label for="manager">Event coordinator name</label>
+<input id="manager" placeholder="(e.g., Resident Events Coordinator)" />
+</div>
+<div>
+<label for="date1">Date option #1</label>
+<input id="date1" placeholder="(e.g., Tue Feb 4 • 6:00–7:00 PM)" />
+</div>
+<div>
+<label for="date2">Date option #2</label>
+<input id="date2" placeholder="(e.g., Thu Feb 6 • 6:00–7:00 PM)" />
+</div>
+<div class="full">
+<label for="notes">Venue notes (optional)</label>
+<textarea id="notes" placeholder="Clubhouse access, seating, parking notes, preferred setup, etc."></textarea>
+</div>
+</div>
+
+<div class="divider"></div>
+
+<div class="stack">
+<button class="btn primary" id="btnGmail">Open Gmail Draft <span class="tag">Most reliable</span></button>
+<button class="btn" id="btnMailto">Open Email App (mailto) <span class="tag">If enabled</span></button>
+<button class="btn ghost" id="btnCopy">Copy Email Text <span class="tag">Backup</span></button>
+</div>
+
+<p class="mini">
+If your device blocks “mailto”, use <b>Open Gmail Draft</b> or <b>Copy Email Text</b>.
+</p>
+
+<div class="divider"></div>
+
+<h2 style="margin:0 0 10px; font-size:16px;">Email preview</h2>
+<div class="previewBox" id="preview"></div>
+</div>
+</section>
+</div>
+
+<section id="faq" class="card" style="margin-top:16px;">
+<div class="cardHead">
+<div>
+<h2>Manager FAQs</h2>
+<p>Quick answers for property teams.</p>
+</div>
+<div class="pill">Clear</div>
+</div>
+<div class="cardBody">
+<ul>
+<li><b>Is this a sales event?</b> <span>No. It’s education-first. Residents can ask for resources after, but participation is optional.</span></li>
+<li><b>Any medical claims?</b> <span>No. Everything stays in “education / supports / personal experience” language.</span></li>
+<li><b>How do we schedule?</b> <span>You send 1–2 date options. I confirm and we coordinate details.</span></li>
+<li><b>Is this a full website?</b> <span>No — it’s a clean one-pager demo link.</span></li>
+</ul>
+</div>
+</section>
+
+<footer>
+© J’s Wellness • Community-safe wellness education • Contact: 39healthywealthylifestyles@gmail.com
+</footer>
+
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+const TO_EMAIL = "39healthywealthylifestyles@gmail.com";
+const $ = (id) => document.getElementById(id);
+
+function toast(msg){
+const t = $("toast");
+t.textContent = msg;
+t.classList.add("show");
+clearTimeout(window.__toastTimer);
+window.__toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+}
+
+function buildEmail(){
+const community = $("community").value.trim() || "[Community Name]";
+const manager = $("manager").value.trim() || "[Event Coordinator]";
+const date1 = $("date1").value.trim() || "[Date Option #1]";
+const date2 = $("date2").value.trim() || "[Date Option #2]";
+const notes = $("notes").value.trim();
+
+const subject = `Resident Wellness Education Night — Date Options for ${community}`;
+
+let body =
+`Good morning ${manager},
+
+Thank you for your message — I’d love to partner with ${community} on a free, education-only resident wellness night.
+
+Here are two date options for you to choose from:
+1) ${date1}
+2) ${date2}
+
+If either works, I can confirm the time and we’ll coordinate any simple setup details (seating, access, etc.).`;
+
+if(notes){
+body += `
+
+Venue notes:
+${notes}`;
+}
+
+body += `
+
+Thank you again,
+Jamelle Wachuku
+J’s Wellness
+${TO_EMAIL}`;
+
+return { subject, body };
+}
+
+function updatePreview(){
+const { subject, body } = buildEmail();
+$("preview").textContent = `TO: ${TO_EMAIL}\nSUBJECT: ${subject}\n\n${body}`;
+}
+
+function enc(s){ return encodeURIComponent(s); }
+
+function openGmailDraft(){
+const { subject, body } = buildEmail();
+const url =
+`https://mail.google.com/mail/?view=cm&fs=1&to=${enc(TO_EMAIL)}&su=${enc(subject)}&body=${enc(body)}`;
+window.open(url, "_blank", "noopener,noreferrer");
+}
+
+function openMailto(){
+const { subject, body } = buildEmail();
+const url = `mailto:${TO_EMAIL}?subject=${enc(subject)}&body=${enc(body)}`;
+window.location.href = url;
+}
+
+async function copyEmailText(){
+const { subject, body } = buildEmail();
+const text = `TO: ${TO_EMAIL}\nSUBJECT: ${subject}\n\n${body}`;
+
+try{
+if(navigator.clipboard && window.isSecureContext){
+await navigator.clipboard.writeText(text);
+toast("Copied email text ✅");
+return;
+}
+}catch(e){}
+
+const ta = document.createElement("textarea");
+ta.value = text;
+ta.setAttribute("readonly", "");
+ta.style.position = "fixed";
+ta.style.top = "-9999px";
+ta.style.left = "-9999px";
+document.body.appendChild(ta);
+ta.select();
+try{
+document.execCommand("copy");
+toast("Copied email text ✅");
+}catch(e){
+toast("Copy blocked — select and copy from preview.");
+}
+document.body.removeChild(ta);
+}
+
+["community","manager","date1","date2","notes"].forEach(id=>{
+$(id).addEventListener("input", updatePreview);
+});
+
+$("btnGmail").addEventListener("click", (e)=>{ e.preventDefault(); openGmailDraft(); });
+$("btnMailto").addEventListener("click", (e)=>{ e.preventDefault(); openMailto(); });
+$("btnCopy").addEventListener("click", (e)=>{ e.preventDefault(); copyEmailText(); });
+
+updatePreview();
+</script>
+</body>
+</html>
